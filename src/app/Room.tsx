@@ -9,8 +9,10 @@ import {
 } from "@liveblocks/react/suspense";
 
 export function Room({ children }: { children: ReactNode }) {
+        const apiKey = process.env.NEXT_PUBLIC_LIVEBLOCKS_PUBLIC_KEY || "pk_dev_X-cxG_Ddwo6g9WOnTXaawyZfiiesMYits_wV9WlykHc7lLlCei9JCQBEL2jIDp62";
+
         return (
-                <LiveblocksProvider publicApiKey={process.env.NEXT_PUBLIC_LIVEBLOCKS_PUBLIC_KEY || ""}>
+                <LiveblocksProvider publicApiKey={apiKey}>
                         <RoomProvider
                                 id="dev-room"
                                 initialStorage={{

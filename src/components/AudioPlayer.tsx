@@ -8,6 +8,7 @@ interface HistoryItem {
     url: string;
     title: string;
     addedAt: number;
+    [key: string]: string | number; // 添加索引签名以符合 JsonObject 类型
 }
 
 export default function AudioPlayer() {
@@ -228,7 +229,7 @@ export default function AudioPlayer() {
                 {/* 隐藏的 Audio 元素 (保持不变) */}
                 <audio
                     ref={audioRef}
-                    src={currentSrc}
+                    src={currentSrc as string}
                     onLoadedMetadata={(e) => {
                         setDuration(e.currentTarget.duration);
                         const targetTime = calculateActualTime();
@@ -242,7 +243,7 @@ export default function AudioPlayer() {
                 {/* 歌曲信息 */}
                 <div className="text-left mb-4 sm:mb-6">
                     <h3 className="text-lg sm:text-xl font-black text-gray-800 truncate leading-tight">
-                        {history && history[0] ? history[0].title : (currentSrc?.split('/').pop() || "等待播放")}
+                        {history && history[0] ? history[0].title : ((currentSrc as string)?.split('/').pop() || "等待播放")}
                     </h3>
                     <p className="text-xs sm:text-sm text-gray-500 font-medium mt-1">
                         {history && history[0] ? "来自历史记录" : "即时分享"}
